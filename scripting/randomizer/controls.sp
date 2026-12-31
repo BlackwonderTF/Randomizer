@@ -212,6 +212,9 @@ bool Controls_GetPassive(int iWeapon, ControlsPassive controlsPassive)
 
 bool Controls_CanUse(int iClient, int iWeapon)
 {
+	if (!TF2_HasSlot(iWeapon))
+		return false;
+	
 	int iSlot = TF2_GetSlot(iWeapon);
 	if (g_flControlsCooldown[iClient][iSlot] > GetGameTime())
 		return false;

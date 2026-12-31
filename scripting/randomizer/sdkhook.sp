@@ -241,7 +241,7 @@ public void Client_PostThink(int iClient)
 public void Client_PostThinkPost(int iClient)
 {
 	int iActiveWeapon = GetEntPropEnt(iClient, Prop_Send, "m_hActiveWeapon");
-	if (iActiveWeapon != INVALID_ENT_REFERENCE)
+	if (iActiveWeapon != INVALID_ENT_REFERENCE && TF2_HasSlot(iActiveWeapon))
 	{
 		//If meter is increased, its from TF2 charge meters itself, reverse it
 		// Otherwise it might've decreased as consumed, save it

@@ -261,6 +261,11 @@ stock bool TF2_GetItemFromAttribute(int iClient, const char[] sAttrib, int &iWea
 	return false;
 }
 
+stock bool TF2_HasSlot(int iWeapon)
+{
+	return TF2_GetSlotFromIndex(GetEntProp(iWeapon, Prop_Send, "m_iItemDefinitionIndex"), TF2_GetDefaultClassFromItem(iWeapon)) != -1;
+}
+
 stock int TF2_GetSlot(int iWeapon)
 {
 	int iIndex = GetEntProp(iWeapon, Prop_Send, "m_iItemDefinitionIndex");

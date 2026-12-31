@@ -295,7 +295,7 @@ void DHook_UnhookGamerules()
 
 public void DHook_SpawnPost(int iWeapon)
 {
-	if (TF2_GetSlot(iWeapon) == WeaponSlot_Melee)
+	if (TF2_HasSlot(iWeapon) && TF2_GetSlot(iWeapon) == WeaponSlot_Melee)
 	{
 		if (HasEntProp(iWeapon, Prop_Send, "m_bBroken"))
 			g_DHookSmack.HookEntity(iWeapon);
